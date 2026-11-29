@@ -30,7 +30,8 @@ def main():
         return enc
 
     ds = ds.map(prep, batched=True, remove_columns=ds["train"].column_names)
-
+    import math
+    warmup_steps = int(0.05 * math.ceil(len(ds["train"]) / a.batch_size) * a.epochs)
     args = Seq2SeqTrainingArguments(
         output_dir=f"models/{a.lang}-ckpt",
         num_train_epochs=a.epochs,
