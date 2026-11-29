@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "translate-toolkit"
+version = "0.1.0"
+description = "Lightweight English -> ES/FR/IT/DE/HI translation toolkit (MarianMT + CTranslate2)"
+requires-python = ">=3.9"
+dependencies = ["transformers>=4.40", "sentencepiece", "sacremoses", "torch", "ctranslate2", "gradio"]
+
+[project.optional-dependencies]
+train = ["datasets", "accelerate", "sacrebleu", "evaluate"]
+
+[project.scripts]
+translate = "translator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
