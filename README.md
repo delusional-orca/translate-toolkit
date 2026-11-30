@@ -34,8 +34,6 @@ Steps per language: prepare data (OPUS-100, cleaned and deduplicated) → baseli
 | de | 31.57 | 34.17 | +2.6 | 52.07 | 53.34 | +1.27 |
 | hi | 47.19 | 45.9 | -1.29 | 58.93 | 57.75 | -1.18 |
 
-(Fill from `results/metrics.jsonl`.)
-
 ## Design notes
 - Five per-pair Marian models vs. one multilingual model: smaller, faster, lower RAM per request; trade-off is five checkpoints to maintain.
 - Weights live on Hugging Face Hub, not in Git. Set `TRANSLATE_HUB_PREFIX=yourname/opus-mt-en-` to load your own.
